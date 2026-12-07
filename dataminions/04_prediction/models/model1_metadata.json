@@ -1,0 +1,1116 @@
+{
+  "classes": [
+    "Australia",
+    "Canada",
+    "China",
+    "France",
+    "Germany",
+    "Greece",
+    "India",
+    "Italy",
+    "Japan",
+    "Mexico",
+    "Morocco",
+    "Spain",
+    "Thailand",
+    "United Kingdom",
+    "United States"
+  ],
+  "training_size": 30380,
+  "holdout_size": 11898,
+  "configuration": {
+    "algorithm": "LogisticRegression",
+    "C": 1,
+    "class_weight": null,
+    "max_iter": 500,
+    "encoding": "word-level TF-IDF with binary term counts",
+    "eligibility": 500,
+    "training_cap": 5000,
+    "seed": 42
+  },
+  "required_input": [
+    "ingredients"
+  ],
+  "model_1B_fields": [
+    "minutes",
+    "n_ingredients",
+    "n_steps",
+    "cooking_methods",
+    "meal_types",
+    "dish_types",
+    "dietary_types",
+    "difficulty"
+  ],
+  "vocab_options": {
+    "cooking_methods": [
+      "baking",
+      "boiling",
+      "braising",
+      "broiling",
+      "deep-frying",
+      "frying",
+      "grilling",
+      "no-cook",
+      "pressure cooking",
+      "roasting",
+      "simmering",
+      "slow cooking",
+      "steaming",
+      "stir-frying"
+    ],
+    "meal_types": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "snack"
+    ],
+    "dish_types": [
+      "appetizer",
+      "beverage",
+      "bread",
+      "dessert",
+      "main dish",
+      "salad",
+      "side dish",
+      "soup or stew"
+    ],
+    "dietary_types": [
+      "gluten-free",
+      "low-carb",
+      "low-fat",
+      "vegan",
+      "vegetarian"
+    ],
+    "difficulty": [
+      "easy"
+    ]
+  },
+  "versions": {
+    "python": "3.13.1",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  },
+  "preprocessing": "V2 ingredient normalization, Unicode word vocabulary, training-only IDF. Model 1B also uses median imputation, standardized numeric values with missingness flags, and unknown categories for empty multi-label fields and difficulty. Ingredient count is derived.",
+  "calibration": {
+    "1A": {
+      "raw_log_loss": 1.1392068742598156,
+      "candidate_log_loss": 1.118587789704366,
+      "raw_ece": 0.07386455826475956,
+      "candidate_ece": 0.020674661917148424,
+      "raw_curve": [
+        {
+          "bin": 1,
+          "count": 716,
+          "confidence": 0.17883515923514337,
+          "observed": 0.22625698324022347
+        },
+        {
+          "bin": 2,
+          "count": 4179,
+          "confidence": 0.25554420258216737,
+          "observed": 0.3149078726968174
+        },
+        {
+          "bin": 3,
+          "count": 4803,
+          "confidence": 0.3485929219535318,
+          "observed": 0.44951072246512597
+        },
+        {
+          "bin": 4,
+          "count": 4066,
+          "confidence": 0.44878692115199675,
+          "observed": 0.55853418593212
+        },
+        {
+          "bin": 5,
+          "count": 3322,
+          "confidence": 0.5493356531098114,
+          "observed": 0.658639373871162
+        },
+        {
+          "bin": 6,
+          "count": 2807,
+          "confidence": 0.6491269676507911,
+          "observed": 0.7502671891699323
+        },
+        {
+          "bin": 7,
+          "count": 2567,
+          "confidence": 0.7503833286626336,
+          "observed": 0.8320997273081417
+        },
+        {
+          "bin": 8,
+          "count": 2857,
+          "confidence": 0.8520918178269027,
+          "observed": 0.8911445572278613
+        },
+        {
+          "bin": 9,
+          "count": 5063,
+          "confidence": 0.957867404358774,
+          "observed": 0.9454868654947659
+        }
+      ],
+      "candidate_curve": [
+        {
+          "bin": 1,
+          "count": 236,
+          "confidence": 0.18165805011328726,
+          "observed": 0.1864406779661017
+        },
+        {
+          "bin": 2,
+          "count": 2300,
+          "confidence": 0.2600375957560311,
+          "observed": 0.26956521739130435
+        },
+        {
+          "bin": 3,
+          "count": 3873,
+          "confidence": 0.3503052404854552,
+          "observed": 0.36534985799122127
+        },
+        {
+          "bin": 4,
+          "count": 3780,
+          "confidence": 0.44930083819497996,
+          "observed": 0.4716931216931217
+        },
+        {
+          "bin": 5,
+          "count": 3312,
+          "confidence": 0.549090504792038,
+          "observed": 0.5573671497584541
+        },
+        {
+          "bin": 6,
+          "count": 2968,
+          "confidence": 0.6497573791183902,
+          "observed": 0.6509433962264151
+        },
+        {
+          "bin": 7,
+          "count": 2866,
+          "confidence": 0.7495100704869904,
+          "observed": 0.7386601535240753
+        },
+        {
+          "bin": 8,
+          "count": 3187,
+          "confidence": 0.8517701561872074,
+          "observed": 0.8239723878255413
+        },
+        {
+          "bin": 9,
+          "count": 7858,
+          "confidence": 0.9671066005594344,
+          "observed": 0.9274624586408755
+        }
+      ],
+      "nested_temperatures": [
+        0.7942884956954862,
+        0.7955734767782813,
+        0.7917823128917886,
+        0.7942073219985103,
+        0.7945297723772564
+      ],
+      "application_temperature": 0.8225769107257743,
+      "method": "temperature scaling",
+      "top3_rank_changes": 0
+    },
+    "1B": {
+      "raw_log_loss": 1.1210776327740386,
+      "candidate_log_loss": 1.1054949802890204,
+      "raw_ece": 0.06633001598866355,
+      "candidate_ece": 0.021456720440885212,
+      "raw_curve": [
+        {
+          "bin": 1,
+          "count": 530,
+          "confidence": 0.17948444465471539,
+          "observed": 0.21320754716981133
+        },
+        {
+          "bin": 2,
+          "count": 3804,
+          "confidence": 0.25595845797235844,
+          "observed": 0.30336487907465826
+        },
+        {
+          "bin": 3,
+          "count": 4701,
+          "confidence": 0.3495548677664267,
+          "observed": 0.4333120612635609
+        },
+        {
+          "bin": 4,
+          "count": 4124,
+          "confidence": 0.4486302333241886,
+          "observed": 0.5550436469447139
+        },
+        {
+          "bin": 5,
+          "count": 3387,
+          "confidence": 0.548733406470103,
+          "observed": 0.6575140242102155
+        },
+        {
+          "bin": 6,
+          "count": 2912,
+          "confidence": 0.6494478016921008,
+          "observed": 0.7328296703296703
+        },
+        {
+          "bin": 7,
+          "count": 2634,
+          "confidence": 0.7485270481096802,
+          "observed": 0.8215641609719059
+        },
+        {
+          "bin": 8,
+          "count": 2943,
+          "confidence": 0.852620582815328,
+          "observed": 0.8933061501868841
+        },
+        {
+          "bin": 9,
+          "count": 5345,
+          "confidence": 0.9588291482350645,
+          "observed": 0.9474275023386343
+        }
+      ],
+      "candidate_curve": [
+        {
+          "bin": 1,
+          "count": 198,
+          "confidence": 0.17963992922494573,
+          "observed": 0.2222222222222222
+        },
+        {
+          "bin": 2,
+          "count": 2288,
+          "confidence": 0.2600758819756451,
+          "observed": 0.26704545454545453
+        },
+        {
+          "bin": 3,
+          "count": 3824,
+          "confidence": 0.3512042382756704,
+          "observed": 0.363755230125523
+        },
+        {
+          "bin": 4,
+          "count": 3886,
+          "confidence": 0.4499481373639454,
+          "observed": 0.47220792588780236
+        },
+        {
+          "bin": 5,
+          "count": 3346,
+          "confidence": 0.5494876293577093,
+          "observed": 0.5777047220561865
+        },
+        {
+          "bin": 6,
+          "count": 3006,
+          "confidence": 0.649541047862955,
+          "observed": 0.6620093147039254
+        },
+        {
+          "bin": 7,
+          "count": 2918,
+          "confidence": 0.7498759363155763,
+          "observed": 0.7340644276901988
+        },
+        {
+          "bin": 8,
+          "count": 3137,
+          "confidence": 0.8500716907616578,
+          "observed": 0.8358304112209117
+        },
+        {
+          "bin": 9,
+          "count": 7777,
+          "confidence": 0.966088990809069,
+          "observed": 0.9313359907419313
+        }
+      ],
+      "nested_temperatures": [
+        0.8230647739654942,
+        0.8243083969007766,
+        0.8228339133403255,
+        0.8238618197429813,
+        0.8261076807124483
+      ],
+      "application_temperature": 0.8445495339391265,
+      "method": "temperature scaling",
+      "top3_rank_changes": 0
+    }
+  },
+  "holdout": {
+    "1A": {
+      "accuracy": 0.646663304757102,
+      "top3_accuracy": 0.8992267608001345,
+      "balanced_accuracy": 0.5941500248534431,
+      "correct": 7694,
+      "top3_correct": 10699,
+      "countries": {
+        "Australia": {
+          "support": 460,
+          "correct": 205,
+          "top3_correct": 359,
+          "recall": 0.44565217391304346,
+          "top3_accuracy": 0.7804347826086957
+        },
+        "Canada": {
+          "support": 662,
+          "correct": 213,
+          "top3_correct": 548,
+          "recall": 0.3217522658610272,
+          "top3_accuracy": 0.8277945619335347
+        },
+        "China": {
+          "support": 347,
+          "correct": 266,
+          "top3_correct": 312,
+          "recall": 0.7665706051873199,
+          "top3_accuracy": 0.899135446685879
+        },
+        "France": {
+          "support": 337,
+          "correct": 127,
+          "top3_correct": 223,
+          "recall": 0.3768545994065282,
+          "top3_accuracy": 0.6617210682492581
+        },
+        "Germany": {
+          "support": 224,
+          "correct": 89,
+          "top3_correct": 150,
+          "recall": 0.39732142857142855,
+          "top3_accuracy": 0.6696428571428571
+        },
+        "Greece": {
+          "support": 424,
+          "correct": 314,
+          "top3_correct": 376,
+          "recall": 0.7405660377358491,
+          "top3_accuracy": 0.8867924528301887
+        },
+        "India": {
+          "support": 506,
+          "correct": 420,
+          "top3_correct": 461,
+          "recall": 0.8300395256916996,
+          "top3_accuracy": 0.9110671936758893
+        },
+        "Italy": {
+          "support": 1302,
+          "correct": 1095,
+          "top3_correct": 1235,
+          "recall": 0.8410138248847926,
+          "top3_accuracy": 0.9485407066052227
+        },
+        "Japan": {
+          "support": 149,
+          "correct": 88,
+          "top3_correct": 127,
+          "recall": 0.5906040268456376,
+          "top3_accuracy": 0.8523489932885906
+        },
+        "Mexico": {
+          "support": 1082,
+          "correct": 908,
+          "top3_correct": 1030,
+          "recall": 0.8391866913123844,
+          "top3_accuracy": 0.9519408502772643
+        },
+        "Morocco": {
+          "support": 167,
+          "correct": 106,
+          "top3_correct": 141,
+          "recall": 0.6347305389221557,
+          "top3_accuracy": 0.844311377245509
+        },
+        "Spain": {
+          "support": 171,
+          "correct": 73,
+          "top3_correct": 121,
+          "recall": 0.4269005847953216,
+          "top3_accuracy": 0.7076023391812866
+        },
+        "Thailand": {
+          "support": 221,
+          "correct": 159,
+          "top3_correct": 199,
+          "recall": 0.7194570135746606,
+          "top3_accuracy": 0.9004524886877828
+        },
+        "United Kingdom": {
+          "support": 347,
+          "correct": 119,
+          "top3_correct": 238,
+          "recall": 0.34293948126801155,
+          "top3_accuracy": 0.6858789625360231
+        },
+        "United States": {
+          "support": 5499,
+          "correct": 3512,
+          "top3_correct": 5179,
+          "recall": 0.6386615748317876,
+          "top3_accuracy": 0.9418076013820694
+        }
+      },
+      "confusion": [
+        [
+          205,
+          27,
+          8,
+          13,
+          4,
+          14,
+          13,
+          45,
+          3,
+          11,
+          2,
+          2,
+          11,
+          29,
+          73
+        ],
+        [
+          15,
+          213,
+          11,
+          20,
+          9,
+          14,
+          8,
+          75,
+          0,
+          20,
+          4,
+          5,
+          3,
+          17,
+          248
+        ],
+        [
+          13,
+          10,
+          266,
+          0,
+          0,
+          4,
+          1,
+          1,
+          12,
+          3,
+          0,
+          2,
+          8,
+          2,
+          25
+        ],
+        [
+          24,
+          24,
+          0,
+          127,
+          10,
+          6,
+          1,
+          64,
+          0,
+          4,
+          0,
+          4,
+          0,
+          9,
+          64
+        ],
+        [
+          4,
+          25,
+          0,
+          13,
+          89,
+          3,
+          1,
+          9,
+          0,
+          1,
+          0,
+          1,
+          0,
+          15,
+          63
+        ],
+        [
+          14,
+          12,
+          0,
+          4,
+          3,
+          314,
+          3,
+          39,
+          1,
+          5,
+          4,
+          3,
+          0,
+          1,
+          21
+        ],
+        [
+          13,
+          8,
+          3,
+          0,
+          0,
+          4,
+          420,
+          5,
+          1,
+          8,
+          7,
+          1,
+          7,
+          0,
+          29
+        ],
+        [
+          11,
+          26,
+          3,
+          24,
+          6,
+          17,
+          5,
+          1095,
+          0,
+          11,
+          1,
+          6,
+          0,
+          9,
+          88
+        ],
+        [
+          0,
+          2,
+          33,
+          0,
+          2,
+          0,
+          0,
+          2,
+          88,
+          2,
+          0,
+          0,
+          1,
+          0,
+          19
+        ],
+        [
+          7,
+          10,
+          3,
+          2,
+          2,
+          3,
+          7,
+          25,
+          0,
+          908,
+          2,
+          7,
+          1,
+          2,
+          103
+        ],
+        [
+          8,
+          1,
+          1,
+          0,
+          0,
+          10,
+          18,
+          5,
+          0,
+          6,
+          106,
+          5,
+          0,
+          1,
+          6
+        ],
+        [
+          4,
+          2,
+          1,
+          9,
+          1,
+          9,
+          2,
+          29,
+          0,
+          13,
+          8,
+          73,
+          0,
+          2,
+          18
+        ],
+        [
+          9,
+          3,
+          17,
+          1,
+          0,
+          0,
+          15,
+          0,
+          2,
+          8,
+          1,
+          0,
+          159,
+          0,
+          6
+        ],
+        [
+          38,
+          36,
+          0,
+          17,
+          11,
+          10,
+          7,
+          16,
+          0,
+          0,
+          1,
+          2,
+          0,
+          119,
+          90
+        ],
+        [
+          101,
+          442,
+          61,
+          115,
+          90,
+          46,
+          46,
+          458,
+          15,
+          504,
+          10,
+          12,
+          14,
+          73,
+          3512
+        ]
+      ],
+      "train_seconds": 1.5769602079963079,
+      "prediction_seconds": 0.06441525000263937
+    },
+    "1B": {
+      "accuracy": 0.6481761640611867,
+      "top3_accuracy": 0.8991427130610187,
+      "balanced_accuracy": 0.6044832739943176,
+      "correct": 7712,
+      "top3_correct": 10698,
+      "countries": {
+        "Australia": {
+          "support": 460,
+          "correct": 221,
+          "top3_correct": 358,
+          "recall": 0.48043478260869565,
+          "top3_accuracy": 0.7782608695652173
+        },
+        "Canada": {
+          "support": 662,
+          "correct": 226,
+          "top3_correct": 548,
+          "recall": 0.3413897280966767,
+          "top3_accuracy": 0.8277945619335347
+        },
+        "China": {
+          "support": 347,
+          "correct": 269,
+          "top3_correct": 308,
+          "recall": 0.7752161383285303,
+          "top3_accuracy": 0.8876080691642652
+        },
+        "France": {
+          "support": 337,
+          "correct": 136,
+          "top3_correct": 228,
+          "recall": 0.4035608308605341,
+          "top3_accuracy": 0.6765578635014837
+        },
+        "Germany": {
+          "support": 224,
+          "correct": 97,
+          "top3_correct": 153,
+          "recall": 0.4330357142857143,
+          "top3_accuracy": 0.6830357142857143
+        },
+        "Greece": {
+          "support": 424,
+          "correct": 318,
+          "top3_correct": 375,
+          "recall": 0.75,
+          "top3_accuracy": 0.8844339622641509
+        },
+        "India": {
+          "support": 506,
+          "correct": 420,
+          "top3_correct": 474,
+          "recall": 0.8300395256916996,
+          "top3_accuracy": 0.9367588932806324
+        },
+        "Italy": {
+          "support": 1302,
+          "correct": 1082,
+          "top3_correct": 1235,
+          "recall": 0.8310291858678955,
+          "top3_accuracy": 0.9485407066052227
+        },
+        "Japan": {
+          "support": 149,
+          "correct": 92,
+          "top3_correct": 126,
+          "recall": 0.6174496644295302,
+          "top3_accuracy": 0.8456375838926175
+        },
+        "Mexico": {
+          "support": 1082,
+          "correct": 902,
+          "top3_correct": 1030,
+          "recall": 0.833641404805915,
+          "top3_accuracy": 0.9519408502772643
+        },
+        "Morocco": {
+          "support": 167,
+          "correct": 105,
+          "top3_correct": 144,
+          "recall": 0.6287425149700598,
+          "top3_accuracy": 0.8622754491017964
+        },
+        "Spain": {
+          "support": 171,
+          "correct": 77,
+          "top3_correct": 116,
+          "recall": 0.4502923976608187,
+          "top3_accuracy": 0.6783625730994152
+        },
+        "Thailand": {
+          "support": 221,
+          "correct": 153,
+          "top3_correct": 194,
+          "recall": 0.6923076923076923,
+          "top3_accuracy": 0.8778280542986425
+        },
+        "United Kingdom": {
+          "support": 347,
+          "correct": 127,
+          "top3_correct": 242,
+          "recall": 0.3659942363112392,
+          "top3_accuracy": 0.6974063400576369
+        },
+        "United States": {
+          "support": 5499,
+          "correct": 3487,
+          "top3_correct": 5167,
+          "recall": 0.6341152936897618,
+          "top3_accuracy": 0.939625386433897
+        }
+      },
+      "confusion": [
+        [
+          221,
+          32,
+          7,
+          15,
+          3,
+          13,
+          14,
+          40,
+          1,
+          9,
+          2,
+          2,
+          12,
+          24,
+          65
+        ],
+        [
+          19,
+          226,
+          12,
+          21,
+          10,
+          16,
+          11,
+          62,
+          1,
+          18,
+          3,
+          5,
+          3,
+          13,
+          242
+        ],
+        [
+          11,
+          7,
+          269,
+          0,
+          2,
+          4,
+          3,
+          1,
+          9,
+          5,
+          0,
+          2,
+          8,
+          1,
+          25
+        ],
+        [
+          19,
+          24,
+          0,
+          136,
+          12,
+          6,
+          3,
+          59,
+          0,
+          4,
+          1,
+          3,
+          0,
+          12,
+          58
+        ],
+        [
+          5,
+          23,
+          0,
+          12,
+          97,
+          1,
+          3,
+          8,
+          0,
+          1,
+          0,
+          3,
+          0,
+          16,
+          55
+        ],
+        [
+          14,
+          7,
+          1,
+          4,
+          3,
+          318,
+          2,
+          40,
+          1,
+          9,
+          4,
+          2,
+          0,
+          1,
+          18
+        ],
+        [
+          15,
+          12,
+          3,
+          0,
+          0,
+          4,
+          420,
+          4,
+          1,
+          6,
+          6,
+          0,
+          8,
+          2,
+          25
+        ],
+        [
+          14,
+          22,
+          2,
+          25,
+          11,
+          19,
+          5,
+          1082,
+          0,
+          10,
+          0,
+          6,
+          0,
+          13,
+          93
+        ],
+        [
+          2,
+          2,
+          28,
+          1,
+          0,
+          0,
+          0,
+          2,
+          92,
+          3,
+          0,
+          0,
+          2,
+          1,
+          16
+        ],
+        [
+          9,
+          11,
+          3,
+          2,
+          2,
+          3,
+          5,
+          28,
+          0,
+          902,
+          2,
+          9,
+          1,
+          1,
+          104
+        ],
+        [
+          6,
+          0,
+          1,
+          0,
+          0,
+          10,
+          18,
+          7,
+          0,
+          6,
+          105,
+          5,
+          0,
+          1,
+          8
+        ],
+        [
+          4,
+          4,
+          2,
+          11,
+          3,
+          7,
+          2,
+          26,
+          0,
+          9,
+          6,
+          77,
+          0,
+          2,
+          18
+        ],
+        [
+          10,
+          4,
+          23,
+          1,
+          0,
+          0,
+          15,
+          0,
+          2,
+          6,
+          1,
+          0,
+          153,
+          0,
+          6
+        ],
+        [
+          39,
+          43,
+          0,
+          15,
+          8,
+          8,
+          8,
+          12,
+          1,
+          2,
+          1,
+          1,
+          0,
+          127,
+          82
+        ],
+        [
+          103,
+          454,
+          51,
+          117,
+          89,
+          51,
+          42,
+          454,
+          21,
+          497,
+          12,
+          16,
+          16,
+          89,
+          3487
+        ]
+      ],
+      "train_seconds": 3.1568512090016156,
+      "prediction_seconds": 0.0945791249978356
+    }
+  },
+  "development_pct": {
+    "1A": [
+      65.93,
+      90.01,
+      58.05
+    ],
+    "1B": [
+      66.12,
+      90.21,
+      58.97
+    ]
+  },
+  "holdout_scope": "Internal holdout with historical project exposure"
+}

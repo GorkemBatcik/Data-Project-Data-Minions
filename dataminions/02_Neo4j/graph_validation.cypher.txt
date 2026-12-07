@@ -1,0 +1,74 @@
+// DataMinions - Food.com Graph Database
+// Constraints and database validation
+
+// 1. Create uniqueness constraints
+
+CREATE CONSTRAINT cuisine_id_unique IF NOT EXISTS
+FOR (c:Cuisine)
+REQUIRE c.cuisine_id IS UNIQUE;
+
+CREATE CONSTRAINT ingredient_id_unique IF NOT EXISTS
+FOR (i:Ingredient)
+REQUIRE i.ingredient_id IS UNIQUE;
+
+CREATE CONSTRAINT recipe_id_unique IF NOT EXISTS
+FOR (r:Recipe)
+REQUIRE r.recipe_id IS UNIQUE;
+
+
+// 2. Verify constraints
+
+SHOW CONSTRAINTS;
+
+
+// 3. Count nodes by label
+
+MATCH (n)
+RETURN labels(n) AS node_type, count(n) AS total;
+
+
+// 4. Count relationships by type
+
+MATCH ()-[r]->()
+RETURN type(r) AS relationship_type, count(r) AS total;
+
+
+// 5. Count all nodes
+
+MATCH (n)
+RETURN count(n) AS total_nodes;
+
+
+// 6. Count all relationships
+
+MATCH ()-[r]->()
+RETURN count(r) AS total_relationships;
+
+
+// 7. Check recipes without a cuisine
+
+MATCH (r:Recipe)
+WHERE NOT (r)-[:BELONGS_TO]->(:Cuisine)
+RETURN count(r) AS recipes_without_cuisine;
+
+
+// 8. Check recipes without ingredients
+
+MATCH (r:Recipe)
+WHERE NOT (r)-[:CONTAINS]->(:Ingredient)
+RETURN count(r) AS recipes_without_ingredients;
+
+
+// 9. Check cuisine names for unwanted whitespace
+
+MATCH (c:Cuisine)
+WHERE c.cuisine_name <> trim(c.cuisine_name)
+RETURN c.cuisine_id, c.cuisine_name;
+
+
+// 10. Check duplicate cuisine names after trimming
+
+MATCH (c:Cuisine)
+WITH trim(c.cuisine_name) AS cuisine, count(c) AS total
+WHERE total > 1
+RETURN cuisine, total;

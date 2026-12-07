@@ -1,0 +1,127 @@
+// DataMinions - Food.com Graph Database
+// Graph visualisation queries
+
+// 1. All cuisine nodes
+MATCH (c:Cuisine)
+RETURN c;
+
+
+// 2. Small graph
+MATCH (c:Cuisine)<-[b:BELONGS_TO]-(r:Recipe)
+      -[a:CONTAINS]->(i:Ingredient)
+RETURN c, b, r, a, i
+LIMIT 10;
+
+
+// 3. Medium graph
+MATCH (c:Cuisine)<-[b:BELONGS_TO]-(r:Recipe)
+      -[a:CONTAINS]->(i:Ingredient)
+RETURN c, b, r, a, i
+LIMIT 500;
+
+
+// 4. Large graph
+MATCH (c:Cuisine)<-[b:BELONGS_TO]-(r:Recipe)
+      -[a:CONTAINS]->(i:Ingredient)
+RETURN c, b, r, a, i
+LIMIT 2000;
+
+
+// 5. Full graph query
+MATCH (c:Cuisine)<-[b:BELONGS_TO]-(r:Recipe)
+      -[a:CONTAINS]->(i:Ingredient)
+RETURN c, b, r, a, i;
+
+
+// 6. Banana - small graph
+MATCH (i:Ingredient)<-[a:CONTAINS]-(r:Recipe)
+      -[b:BELONGS_TO]->(c:Cuisine)
+WHERE toLower(i.ingredient_name) = 'banana'
+RETURN i, a, r, b, c
+LIMIT 20;
+
+
+// 7. Banana - large graph
+MATCH (i:Ingredient)<-[a:CONTAINS]-(r:Recipe)
+      -[b:BELONGS_TO]->(c:Cuisine)
+WHERE toLower(i.ingredient_name) CONTAINS 'banana'
+RETURN i, a, r, b, c
+LIMIT 200;
+
+
+// 8. Dutch cuisine - small graph
+MATCH (c:Cuisine)<-[b:BELONGS_TO]-(r:Recipe)
+WHERE c.cuisine_name = 'Netherlands'
+WITH c, b, r
+LIMIT 3
+CALL (r) {
+    MATCH (r)-[a:CONTAINS]->(i:Ingredient)
+    RETURN a, i
+    LIMIT 5
+}
+RETURN c, b, r, a, i;
+
+
+// 9. Dutch cuisine - complete graph
+MATCH (c:Cuisine)<-[b:BELONGS_TO]-(r:Recipe)
+      -[a:CONTAINS]->(i:Ingredient)
+WHERE trim(c.cuisine_name) = 'Netherlands'
+RETURN c, b, r, a, i;
+
+
+// 10. All cuisines with five recipes each
+MATCH (c:Cuisine)
+CALL (c) {
+    MATCH (r:Recipe)-[b:BELONGS_TO]->(c)
+    RETURN r, b
+    LIMIT 5
+}
+RETURN c, r, b;
+
+
+// 11. All cuisines with three recipes
+// and three ingredients per recipe
+MATCH (c:Cuisine)
+CALL (c) {
+    MATCH (r:Recipe)-[b:BELONGS_TO]->(c)
+    RETURN r, b
+    LIMIT 3
+}
+CALL (r) {
+    MATCH (r)-[a:CONTAINS]->(i:Ingredient)
+    RETURN a, i
+    LIMIT 3
+}
+RETURN c, r, b, a, i;
+
+
+// 12. Ingredient patterns for cuisine prediction
+MATCH (i:Ingredient)<-[a:CONTAINS]-(r:Recipe)
+      -[b:BELONGS_TO]->(c:Cuisine)
+WHERE toLower(i.ingredient_name) IN [
+    'olive oil',
+    'garlic',
+    'tomatoes',
+    'basil',
+    'mozzarella cheese'
+]
+RETURN i, a, r, b, c
+LIMIT 200;
+
+
+// 13. Ingredient frequency per cuisine
+MATCH (i:Ingredient)<-[:CONTAINS]-(r:Recipe)
+      -[:BELONGS_TO]->(c:Cuisine)
+WHERE toLower(i.ingredient_name) IN [
+    'olive oil',
+    'garlic',
+    'tomatoes',
+    'basil',
+    'mozzarella cheese'
+]
+WITH i, c, count(DISTINCT r) AS frequency
+WHERE frequency >= 10
+RETURN i.ingredient_name AS ingredient,
+       c.cuisine_name AS cuisine,
+       frequency
+ORDER BY frequency DESC;
